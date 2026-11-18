@@ -62,8 +62,8 @@ rebuild.
 
 ### Backend CORS
 
-`application.properties` allows the SPA origin in dev
-(`%dev.quarkus.http.cors.origins=http://localhost:5175`); the production value is deliberately empty.
+`application.properties` allows any origin (`quarkus.http.cors.origins=*`), since the e-shops call the
+backend from their customers' browsers. The SPA needs no CORS setting of its own, in dev or in production.
 
 ### Any realm user can log in
 

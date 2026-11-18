@@ -146,8 +146,8 @@ Runtime config (`authServerHost`, `apiServerHost`, `oidcClientId`) is loaded at 
 fallback → `.env.*` → `public/config.json`. The local-dev fallback in `config/model.ts` points at Keycloak
 on `:8280` and the API on `:8180`.
 
-The realm's `howibuy` client carries the `http://localhost:5175/*` redirect URI and the backend allows the
-SPA origin in dev, so a real login works for any realm user: the backend creates the user's
+The realm's `howibuy` client carries the `http://localhost:5175/*` redirect URI and the backend allows any
+origin, so a real login works for any realm user: the backend creates the user's
 `TH_USER_PROFILE` row on their first call. See README.md.
 
 ## Testing conventions
