@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FaArrowDown, FaArrowUp, FaMinus } from 'react-icons/fa6';
 import classNames from 'classnames';
+import { Explanation } from '@/components/Explanation';
 import type { Dashboard, DimensionProgress } from '@/dashboard/dashboard';
 import { dimensionNameKey, inCompassOrder } from '@/dashboard/dimensions';
 import { currentLanguage } from '@/i18n';
@@ -23,7 +25,8 @@ interface MonthlyProgressProps {
  * This month: per dimension, the average score of the products bought so far this month, as a bar, against last
  * month's, as a tick on it, and the change between the two. A month without purchases keeps the other month's average
  * on screen and shows no change, and a note above the rows says why. The averages and the change are the API's,
- * formatted only, so what the user reads adds up.
+ * formatted only, so what the user reads adds up. An (i) on the heading row explains, when asked, what a score is and
+ * what the change is.
  */
 export function MonthlyProgress({ dashboard, month }: MonthlyProgressProps) {
 	const { t } = useTranslation();
@@ -32,9 +35,21 @@ export function MonthlyProgress({ dashboard, month }: MonthlyProgressProps) {
 	const rows = inCompassOrder(dashboard.monthlyProgress, (one) => one.dimension);
 	const nothingBought = dashboard.purchasedBasketCount === 0;
 	const note = nothingBought ? null : noteOf(rows);
+	const changeExplanationShown = rows.some((row) => row.changePercent !== null);
+	const [explained, setExplained] = useState(false);
 
 	return (
-		<Block title={t('dashboard.month.title')} note={t('dashboard.month.note', { current, previous })}>
+		<Block
+			title={t('dashboard.month.title')}
+			note={t('dashboard.month.note', { current, previous })}
+			explanation={
+				<Explanation label={t('dashboard.month.explain')} open={explained} onOpenChange={setExplained}>
+					<p>{t('dashboard.month.scale')}</p>
+					{/* The change is explained only while a row shows one. */}
+					{changeExplanationShown && <p>{t('dashboard.month.change', { previous })}</p>}
+				</Explanation>
+			}
+		>
 			<p>{t('dashboard.month.text')}</p>
 			{note !== null && <p className="font-semibold">{t(note, { current, previous })}</p>}
 			<div className="card border border-base-300 bg-base-100 px-6 py-1">

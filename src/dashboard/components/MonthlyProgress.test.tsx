@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import type { Dashboard, DimensionProgress, ScoredSustainabilityDimension } from '@/dashboard/dashboard';
 import { MonthlyProgress } from './MonthlyProgress';
@@ -93,6 +93,33 @@ describe('this month', () => {
 		expect(within(block).queryByText('dashboard.month.note(current=November,previous=October)')).not.toBeNull();
 		expect(within(block).queryByText('dashboard.month.text')).not.toBeNull();
 		expect(within(block).queryByText('dashboard.month.footnote(current=November,previous=October)')).not.toBeNull();
+	});
+
+	it('explains the scores and the change behind an (i) on its heading row', () => {
+		renderMonth(BOTH_MONTHS);
+
+		const block = screen.getByRole('region', { name: 'dashboard.month.title' });
+		const explain = within(block).getByRole('button', { name: 'dashboard.month.explain' });
+		fireEvent.click(explain);
+
+		expect(explain.getAttribute('aria-expanded')).toBe('true');
+		expect(within(block).queryByText('dashboard.month.scale')).not.toBeNull();
+		expect(within(block).queryByText('dashboard.month.change(previous=October)')).not.toBeNull();
+	});
+
+	it('explains no change when none is shown', () => {
+		renderMonth(NOTHING_LAST_MONTH);
+
+		expect(screen.queryByText('dashboard.month.scale')).not.toBeNull();
+		expect(screen.queryByText(/^dashboard\.month\.change/)).toBeNull();
+	});
+
+	it('explains the scores to a user who has bought nothing yet', () => {
+		renderMonth(NOTHING_EITHER, 0);
+
+		expect(screen.queryByRole('button', { name: 'dashboard.month.explain' })).not.toBeNull();
+		expect(screen.queryByText('dashboard.month.scale')).not.toBeNull();
+		expect(screen.queryByText(/^dashboard\.month\.change/)).toBeNull();
 	});
 
 	it('names the month it was given and the one before it, across the turn of a year', () => {
