@@ -87,12 +87,12 @@
 		"invitation": {
 			"start": {
 				"title": "Match your baskets to what matters to you",
-				"text": "Until you complete the Sustainable Food Compass, your baskets are matched against an expert weighting, not your own priorities.",
+				"text": "Until you complete the Sustainable Food Compass, your baskets are matched against a scientific weighting, not your own priorities.",
 				"action": "Take the compass"
 			},
 			"firstAttempt": {
 				"title": "Finish the compass to match your baskets to your priorities",
-				"text": "Until you complete it, your baskets are matched against an expert weighting, not your own priorities."
+				"text": "Until you complete it, your baskets are matched against a scientific weighting, not your own priorities."
 			},
 			"retake": {
 				"title": "Finish the compass to update your priorities",

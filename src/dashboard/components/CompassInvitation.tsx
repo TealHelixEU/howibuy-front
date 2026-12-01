@@ -11,9 +11,9 @@ interface CompassInvitationProps {
 }
 
 /**
- * The way to the compass, shown until the user has completed an attempt. Until then their baskets are matched against an
- * expert weighting, or, while they retake it, against the priorities they gave last time. A user who has not started is
- * told how long it takes; one who has, how far they have got.
+ * The way to the compass, shown until the user has completed an attempt. Until then their baskets are matched against a
+ * scientific weighting, or, while they retake it, against the priorities they gave last time. A user who has not
+ * started is told how long it takes; one who has, how far they have got.
  */
 export function CompassInvitation({ overview }: CompassInvitationProps) {
 	const { t } = useTranslation();
