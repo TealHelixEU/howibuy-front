@@ -35,6 +35,8 @@ export default defineConfig(({ mode }) => {
 			coverage: {
 				provider: 'v8',
 				reporter: ['text', 'html'],
+				// Without it, the report counts only the files that the tests load.
+				include: ['src/**/*.{ts,tsx}'],
 			},
 		},
 	};
