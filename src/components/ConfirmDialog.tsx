@@ -26,7 +26,7 @@ export function ConfirmDialog({
 	const titleId = useId();
 
 	return (
-		<div className="modal modal-open" role="dialog" aria-modal="true" aria-labelledby={titleId}>
+		<div className="modal-open modal" role="dialog" aria-modal="true" aria-labelledby={titleId}>
 			<div className="modal-box">
 				<h3 id={titleId} className="text-lg">
 					{title}

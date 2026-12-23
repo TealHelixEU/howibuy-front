@@ -162,9 +162,3 @@ an ordinary version bump of a single `"typescript"` entry, with no aliases and n
 ## Pinned
 
 Document any packages that are pinned by overrides. Format and instructions are the same as for "Held back".
-
-### unrs-resolver - 25/07/2026 - 1.11.1 - 1.12.x
-
-Every 1.12.x release breaks `@/*` tsconfig-path resolution inside `eslint-import-resolver-typescript`,
-which turns every aliased import into a phantom `import-x/no-unresolved` error. Keep the pin until a
-1.12.x resolves aliases again.
